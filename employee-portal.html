@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b41">
+  <meta name="description" content="Secure employee portal for AVERIN VENTURES PRIVATE LIMITED.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logo.png">
+  <title>AVERIN EMPLOYEE PORTAL</title>
+  <style>
+    :root{--navy:#071b41;--blue:#087df0;--pale:#eef4fb;--text:#18243a;--muted:#66758d;--line:#dfe7f1;--white:#fff;--green:#14733a;--red:#a12727}
+    *{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,Arial,sans-serif;background:var(--pale);color:var(--text)}button,input,select,textarea{font:inherit}a{color:inherit}
+    .topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px max(20px,calc((100% - 1220px)/2));gap:16px;position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:900;text-decoration:none}.brand img{width:50px;height:50px;object-fit:contain}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.6px}
+    .top-actions{display:flex;align-items:center;gap:10px}.top-actions a{text-decoration:none;color:#07377f;font-weight:800}.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(135deg,#07377f,#087df0);color:white}.secondary{background:#edf3fa;color:#07377f}.danger{background:#fdecec;color:var(--red)}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .layout{max-width:1220px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px}.side,.panel,.login-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px rgba(10,40,80,.06)}.side{padding:18px;height:max-content;position:sticky;top:95px}.side-title{font-size:12px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:1.5px;margin:3px 8px 12px}.menu{display:grid;gap:5px}.menu button{border:0;text-align:left;background:transparent;padding:11px 12px;border-radius:9px;color:#33435b;font-weight:700;cursor:pointer}.menu button.active,.menu button:hover{background:#eaf3ff;color:#075bb4}.main{min-width:0}.welcome{margin:2px 0 20px}.eyebrow{font-size:12px;color:var(--blue);font-weight:900;letter-spacing:2px;text-transform:uppercase}.welcome h1{font-size:30px;color:var(--navy);margin:5px 0}.welcome p{color:var(--muted);margin:0}.panel{padding:22px;margin-bottom:18px}.panel h2{color:var(--navy);font-size:19px;margin:0 0 16px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{padding:16px;background:#f6f9fd;border:1px solid var(--line);border-radius:13px}.stat b{display:block;font-size:23px;color:var(--navy)}.stat span{color:var(--muted);font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:12px;font-weight:800;margin:0 0 6px;color:#33435b}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd7e6;border-radius:9px;padding:11px 12px;background:#fff;color:var(--text)}.field textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}.empty{padding:20px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:10px}.notice{display:none;padding:12px 14px;border-radius:10px;margin-bottom:16px;font-weight:700}.notice.show{display:block}.notice.ok{color:var(--green);background:#e7f8ed}.notice.err{color:var(--red);background:#fdecec}.login-wrap{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:24px}.login-card{width:min(460px,100%);padding:30px}.login-card h1{color:var(--navy);margin:0 0 6px;font-size:26px}.login-card>p{color:var(--muted);margin:0 0 22px}.login-card .field{margin:14px 0}.login-card .btn{width:100%;margin-top:8px}.tag{display:inline-block;background:#eaf3ff;color:#075bb4;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:900}.loading{padding:30px;text-align:center;color:var(--muted)}.mobile-toggle{display:none}
+    @media(max-width:800px){.layout{grid-template-columns:1fr;margin:18px auto}.side{position:static;padding:12px;overflow:auto}.menu{display:flex;min-width:max-content}.menu button{white-space:nowrap}.side-title{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.topbar{height:66px;padding:8px 14px}.brand img{width:42px;height:42px}.brand{font-size:13px}.brand small{font-size:9px}.top-actions a{font-size:12px}.layout{padding:0 12px}.welcome h1{font-size:25px}.panel{padding:17px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.login-card{padding:22px}.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat b{font-size:20px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="logo.png" alt="AVERIN logo"><span>AVERIN EMPLOYEE PORTAL<small>One Company. One Team. One Platform.</small></span></a>
+    <div class="top-actions"><a href="index.html">Main website</a><button class="btn secondary" id="installBtn" hidden>Install App</button><button class="btn danger" id="logoutBtn" hidden>Logout</button></div>
+  </header>
+  <div id="loginView" class="login-wrap" hidden>
+    <section class="login-card">
+      <span class="tag">EMPLOYEE ACCESS</span>
+      <h1>Sign in to your account</h1>
+      <p>Use your Employee ID or registered email and the password provided by your administrator.</p>
+      <div id="loginNotice" class="notice" role="status"></div>
+      <form id="loginForm">
+        <div class="field"><label for="loginId">Employee ID or email</label><input id="loginId" autocomplete="username" required placeholder="e.g. AV001"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="8"></div>
+        <button class="btn primary" id="loginSubmit" type="submit">Sign in</button>
+      </form>
+      <p style="font-size:12px;margin:16px 0 0">No public registration. Contact your AVERIN administrator if you need access.</p>
+    </section>
+  </div>
+  <div id="loadingView" class="loading">Checking secure sign-in…</div>
+  <div id="dashboardView" class="layout" hidden>
+    <aside class="side"><div class="side-title">Workspace</div><nav id="menu" class="menu"></nav></aside>
+    <main class="main">
+      <div class="welcome"><div class="eyebrow" id="roleLabel">Employee workspace</div><h1 id="welcomeName">Welcome</h1><p id="profileMeta"></p></div>
+      <div id="appNotice" class="notice" role="status"></div>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+    import { getFirestore, doc, getDoc, collection, addDoc, query, where, orderBy, limit, getDocs, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+    import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
+    import { firebaseConfig } from './firebase-config.js';
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const functions = getFunctions(app, 'us-central1');
+    const $ = id => document.getElementById(id);
+    let employee = null;
+    let currentUid = null;
+    let deferredInstall = null;
+
+    const roleNames = {mr:'Medical Representative',hr:'Human Resources',management:'Management',admin:'Administrator',accounts:'Accounts',field_officer:'Field Officer',other:'Employee'};
+    const modulesByRole = {
+      mr:[['overview','Overview'],['attendance','Attendance'],['visits','Doctor / Chemist / Stockist Visits'],['dailyReports','Daily Work Reports'],['expenses','TA/DA & Expenses'],['targets','Monthly Targets']],
+      hr:[['overview','Overview'],['directory','Employee Directory'],['attendance','Attendance'],['leaves','Leave Management']],
+      management:[['overview','Company Overview'],['directory','Employee Statistics'],['attendance','Attendance Summary'],['dailyReports','Department Reports'],['expenses','Expense Overview']],
+      admin:[['overview','Overview'],['employees','Manage Employees'],['directory','Employee Directory'],['attendance','Attendance'],['dailyReports','Review Reports'],['expenses','Expense Claims']],
+      accounts:[['overview','Overview'],['expenses','Expenses & Reimbursements']],
+      field_officer:[['overview','Overview'],['attendance','Attendance'],['visits','Field Visits'],['dailyReports','Daily Reports'],['assignments','Work Assignments']],
+      other:[['overview','Overview'],['attendance','Attendance'],['dailyReports','Daily Reports'],['expenses','Expense Claims']]
+    };
+    const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    function notice(message, type='ok', login=false){ const el=$(login?'loginNotice':'appNotice'); el.textContent=message; el.className=`notice show ${type}`; }
+    function clearNotice(login=false){const el=$(login?'loginNotice':'appNotice');el.textContent='';el.className='notice'}
+    function loginEmail(value){const id=value.trim();if(id.includes('@'))return id;return `${id.toLowerCase()}@averinventures.firebaseapp.com`}
+    function setView(view){$('loadingView').hidden=view!=='loading';$('loginView').hidden=view!=='login';$('dashboardView').hidden=view!=='dashboard';$('logoutBtn').hidden=view!=='dashboard'}
+
+    $('loginForm').addEventListener('submit',async event=>{
+      event.preventDefault();clearNotice(true);$('loginSubmit').disabled=true;$('loginSubmit').textContent='Signing in…';
+      try{await signInWithEmailAndPassword(auth,loginEmail($('loginId').value),$('password').value)}
+      catch(error){notice(error.code==='auth/invalid-credential'||error.code==='auth/user-not-found'?'Employee ID/email or password is incorrect.':error.message,'err',true)}
+      finally{$('loginSubmit').disabled=false;$('loginSubmit').textContent='Sign in'}
+    });
+    $('logoutBtn').addEventListener('click',()=>signOut(auth));
+    onAuthStateChanged(auth,async user=>{
+      if(!user){employee=null;currentUid=null;setView('login');return}
+      setView('loading');
+      try{
+        const snap=await getDoc(doc(db,'employees',user.uid));
+        if(!snap.exists()||snap.data().active!==true){await signOut(auth);throw new Error('Your employee account is inactive or not yet provisioned. Contact your administrator.')}
+        employee=snap.data();currentUid=user.uid;renderDashboard();setView('dashboard');
+      }catch(error){setView('login');notice(error.message||'Unable to load employee profile.','err',true)}
+    });
+
+    function renderDashboard(){
+      const roles=(employee.roles||[]).filter(role=>roleNames[role]);
+      const primaryRole=roles[0]||'other';
+      $('welcomeName').textContent=`Welcome, ${employee.name||'Employee'}`;
+      $('roleLabel').textContent=roles.map(role=>roleNames[role]).join(' · ')||'Employee workspace';
+      $('profileMeta').innerHTML=`Employee ID: <b>${safe(employee.employeeId||currentUid)}</b> &nbsp;·&nbsp; ${safe(employee.department||'Department not set')} &nbsp;·&nbsp; ${safe(employee.designation||'')}`;
+      const modules=[...new Map(roles.flatMap(role=>modulesByRole[role]||modulesByRole.other).map(item=>[item[0],item])).values()];
+      $('menu').innerHTML=modules.map(([key,label],i)=>`<button data-module="${key}" class="${i===0?'active':''}">${safe(label)}</button>`).join('');
+      $('menu').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+        $('menu').querySelectorAll('button').forEach(item=>item.classList.remove('active'));button.classList.add('active');renderModule(button.dataset.module,roles);
+      }));
+      renderModule('overview',roles);
+    }
+
+    function panel(title,body){return `<section class="panel"><h2>${title}</h2>${body}</section>`}
+    function formField(label,name,type='text',opts={}){
+      const required=opts.required?'required':'';
+      if(type==='textarea')return `<div class="field ${opts.full?'full':''}"><label>${label}</label><textarea name="${name}" ${required} ${opts.placeholder?`placeholder="${opts.placeholder}"`:''}></textarea></div>`;
+      if(type==='select')return `<div class="field ${opts.full?'full':''}"><label>${label}</label><select name="${name}" ${required}>${opts.options.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+      return `<div class="field ${opts.full?'full':''}"><label>${label}</label><input name="${name}" type="${type}" ${required} ${opts.min!==undefined?`min="${opts.min}"`:''} ${opts.placeholder?`placeholder="${opts.placeholder}"`:''}></div>`;
+    }
+    function formCard(title,fields,submitText,handler){
+      return panel(title,`<form class="data-form"><div class="grid">${fields.join('')}</div><div class="actions"><button class="btn primary" type="submit">${submitText}</button></div></form>`);
+    }
+    function renderModule(module,roles){
+      clearNotice();
+      if(module==='overview'){
+        const rolesList=(employee.roles||[]).map(r=>roleNames[r]||r).join(', ');
+        $('content').innerHTML=panel('Your workspace',`<div class="stats"><div class="stat"><b>${safe(employee.employeeId||'—')}</b><span>EMPLOYEE ID</span></div><div class="stat"><b>${safe(employee.department||'—')}</b><span>DEPARTMENT</span></div><div class="stat"><b>${safe(rolesList||'Employee')}</b><span>ACCESS ROLE</span></div></div><p style="color:var(--muted);margin:16px 0 0">Use the workspace menu to record attendance, visits, reports, leave or claims available to your role. Notifications will appear here when enabled by your administrator.</p>`);
+      }else if(module==='employees'){
+        $('content').innerHTML=panel('Create employee',`<form id="employeeCreateForm"><div class="grid">${formField('Employee ID','employeeId','text',{required:true,placeholder:'e.g. AV001'})}${formField('Full name','name','text',{required:true})}${formField('Mobile number (+91)','mobile','tel',{required:true,placeholder:'10-digit number'})}${formField('Department','department','text',{required:true})}${formField('Designation','designation','text',{required:true})}${formField('Temporary password','password','password',{required:true,placeholder:'At least 8 characters'})}${formField('Role','roles','select',{required:true,options:Object.entries(roleNames)})}</div><div class="actions"><button class="btn primary" type="submit">Create employee</button></div><p style="color:var(--muted);font-size:12px">This calls the protected Admin Cloud Function. Share the temporary password securely and ask the employee to change it after first sign-in (password change is not yet enabled in this portal).</p></form>`);
+        $('employeeCreateForm').addEventListener('submit',createEmployee);
+      }else if(module==='attendance'){
+        $('content').innerHTML=formCard('Record attendance',[formField('Date','date','date',{required:true}),formField('Status','status','select',{options:[['present','Present'],['leave','Leave'],['field','Field work']]}),formField('Location / note','note','textarea',{full:true})],'Submit attendance')+panel('Recent attendance','<div id="records" class="loading">Loading…</div>');
+        $('content').querySelector('.data-form').addEventListener('submit',e=>saveOwnedRecord(e,'attendance',{date:'date',status:'status',note:'note'}));loadRecords('attendance');
+      }else if(module==='visits'){
+        $('content').innerHTML=formCard('Add field visit',[formField('Visit date','visitDate','date',{required:true}),formField('Visit type','visitType','select',{options:[['doctor','Doctor'],['chemist','Chemist'],['stockist','Stockist'],['other','Other']]}),formField('Name / Clinic / Shop','contactName','text',{required:true}),formField('Area / location','location','text'),formField('Outcome / notes','notes','textarea',{full:true})],'Save visit')+panel('Recent visits','<div id="records" class="loading">Loading…</div>');
+        $('content').querySelector('.data-form').addEventListener('submit',e=>saveOwnedRecord(e,'visits',{visitDate:'visitDate',visitType:'visitType',contactName:'contactName',location:'location',notes:'notes'}));loadRecords('visits');
+      }else if(module==='dailyReports'){
+        $('content').innerHTML=formCard('Daily work report',[formField('Report date','reportDate','date',{required:true}),formField('Doctor visits','doctorVisits','number',{min:0}),formField('Chemist visits','chemistVisits','number',{min:0}),formField('Stockist visits','stockistVisits','number',{min:0}),formField('Sales / order value (₹)','salesValue','number',{min:0}),formField('Achievements','achievements','textarea',{required:true,full:true}),formField('Next-day plan','nextPlan','textarea',{full:true})],'Submit report')+panel('Recent reports','<div id="records" class="loading">Loading…</div>');
+        $('content').querySelector('.data-form').addEventListener('submit',e=>saveOwnedRecord(e,'dailyReports',{reportDate:'reportDate',doctorVisits:'doctorVisits',chemistVisits:'chemistVisits',stockistVisits:'stockistVisits',salesValue:'salesValue',achievements:'achievements',nextPlan:'nextPlan'}));loadRecords('dailyReports');
+      }else if(module==='expenses'){
+        $('content').innerHTML=formCard('Submit expense / TA-DA claim',[formField('Date','expenseDate','date',{required:true}),formField('Category','category','select',{options:[['travel','Travel'],['food','Food'],['stay','Stay'],['other','Other']]}),formField('Amount (₹)','amount','number',{required:true,min:0}),formField('Description','description','textarea',{full:true})],'Submit claim')+panel('Recent claims','<div id="records" class="loading">Loading…</div>');
+        $('content').querySelector('.data-form').addEventListener('submit',e=>saveOwnedRecord(e,'expenses',{expenseDate:'expenseDate',category:'category',amount:'amount',description:'description',status:'pending'}));loadRecords('expenses');
+      }else if(module==='leaves'){
+        $('content').innerHTML=formCard('Apply for leave',[formField('Start date','startDate','date',{required:true}),formField('End date','endDate','date',{required:true}),formField('Leave type','leaveType','select',{options:[['casual','Casual'],['sick','Sick'],['other','Other']]}),formField('Reason','reason','textarea',{required:true,full:true})],'Submit leave request')+panel('Your leave requests','<div id="records" class="loading">Loading…</div>');
+        $('content').querySelector('.data-form').addEventListener('submit',e=>saveOwnedRecord(e,'leaves',{startDate:'startDate',endDate:'endDate',leaveType:'leaveType',reason:'reason',status:'pending'}));loadRecords('leaves');
+      }else if(module==='directory'){
+        $('content').innerHTML=panel('Employee directory / statistics','<div id="records" class="loading">Loading…</div>');loadDirectory();
+      }else if(module==='targets'){
+        $('content').innerHTML=panel('Monthly targets','<div class="empty">Targets are assigned and managed by your administrator. Contact management if your current target is not visible.</div>');
+      }else if(module==='assignments'){
+        $('content').innerHTML=panel('Work assignments','<div class="empty">There are no assignments available in this portal yet. Contact your manager for current assignments.</div>');
+      }
+    }
+    function dateToday(){return new Date().toISOString().slice(0,10)}
+    async function saveOwnedRecord(event,collectionName,map){
+      event.preventDefault();const form=event.currentTarget;const button=form.querySelector('button[type="submit"]');button.disabled=true;
+      try{
+        const values=Object.fromEntries(new FormData(form).entries());const data={uid:currentUid,createdAt:serverTimestamp()};
+        for(const [key,name] of Object.entries(map)){let value=values[name];if(['doctorVisits','chemistVisits','stockistVisits','salesValue','amount'].includes(name))value=Number(value||0);data[key]=value??''}
+        await addDoc(collection(db,collectionName),data);form.reset();notice('Saved successfully.');const dateField=form.querySelector('input[type="date"]');if(dateField)dateField.value=dateToday();loadRecords(collectionName);
+      }catch(error){notice(error.message||'Unable to save record. Check your permissions and Firebase setup.','err')}
+      finally{button.disabled=false}
+    }
+    async function loadRecords(collectionName){
+      const target=$('records');if(!target)return;
+      try{
+        const q=query(collection(db,collectionName),where('uid','==',currentUid),orderBy('createdAt','desc'),limit(20));const snap=await getDocs(q);
+        if(snap.empty){target.innerHTML='<div class="empty">No records submitted yet.</div>';return}
+        const keys=collectionName==='attendance'?['date','status','note']:collectionName==='visits'?['visitDate','visitType','contactName','location']:collectionName==='expenses'?['expenseDate','category','amount','status']:collectionName==='leaves'?['startDate','endDate','leaveType','status']:['reportDate','doctorVisits','chemistVisits','stockistVisits','salesValue','achievements'];
+        target.innerHTML=`<div class="table-wrap"><table><thead><tr>${keys.map(k=>`<th>${safe(k.replace(/[A-Z]/g,x=>' '+x).replace(/^./,x=>x.toUpperCase()))}</th>`).join('')}</tr></thead><tbody>${snap.docs.map(d=>`<tr>${keys.map(k=>`<td>${safe(d.data()[k]??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }catch(error){target.innerHTML='<div class="empty">Unable to load records. Ensure the current Firestore rules and required indexes are deployed.</div>'}
+    }
+    async function loadDirectory(){
+      const target=$('records');if(!target)return;
+      try{
+        const snap=await getDocs(query(collection(db,'employees'),limit(100)));
+        if(snap.empty){target.innerHTML='<div class="empty">No employee profiles found.</div>';return}
+        const staff=snap.docs.map(d=>d.data());
+        target.innerHTML=`<p style="color:var(--muted)">${staff.length} employee profile(s) shown (maximum 100).</p><div class="table-wrap"><table><thead><tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Role</th><th>Status</th></tr></thead><tbody>${staff.map(x=>`<tr><td>${safe(x.employeeId||'')}</td><td>${safe(x.name||'')}</td><td>${safe(x.department||'')}</td><td>${safe(x.designation||'')}</td><td>${safe((x.roles||[]).map(r=>roleNames[r]||r).join(', '))}</td><td>${x.active?'Active':'Inactive'}</td></tr>`).join('')}</tbody></table></div>`;
+      }catch(error){target.innerHTML='<div class="empty">Directory is not available for your role or the Firestore rules are not deployed.</div>'}
+    }
+    async function createEmployee(event){
+      event.preventDefault();const form=event.currentTarget;const button=form.querySelector('button');button.disabled=true;
+      const d=Object.fromEntries(new FormData(form).entries());
+      try{await httpsCallable(functions,'createEmployee')({...d,roles:[d.roles]});form.reset();notice('Employee created. Share the temporary password through a secure channel.');}
+      catch(error){notice(error.message||'Could not create employee. Confirm the Cloud Function is deployed and billing is configured.','err')}
+      finally{button.disabled=false}
+    }
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstall=event;$('installBtn').hidden=false});
+    $('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true});
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+  </script>
+</body>
+</html>
