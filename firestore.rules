@@ -1,0 +1,91 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function profile() { return get(/databases/$(database)/documents/employees/$(request.auth.uid)); }
+    function active() { return signedIn() && profile().data.active == true; }
+    function hasRole(role) { return active() && role in profile().data.roles; }
+    function hasAnyRole(roles) { return active() && profile().data.roles.hasAny(roles); }
+    function ownsEmployee(employeeId) { return active() && employeeId == request.auth.uid; }
+
+    match /employees/{uid} {
+      allow read: if ownsEmployee(uid) || hasRole('admin') || hasRole('hr') || hasRole('management');
+      allow create, update, delete: if false;
+
+      match /notifications/{notificationId} {
+        allow read: if ownsEmployee(uid);
+        allow write: if false;
+      }
+    }
+
+    match /attendance/{attendanceId} {
+      allow read: if active() && (
+        resource.data.uid == request.auth.uid ||
+        hasAnyRole(['admin', 'hr', 'management'])
+      );
+      allow create: if active() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /dailyReports/{reportId} {
+      allow read: if active() && (
+        resource.data.uid == request.auth.uid ||
+        hasAnyRole(['admin', 'management', 'mr'])
+      );
+      allow create: if active() && hasAnyRole(['mr', 'field_officer', 'other'])
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /visits/{visitId} {
+      allow read: if active() && (
+        resource.data.uid == request.auth.uid ||
+        hasAnyRole(['admin', 'management', 'mr', 'field_officer'])
+      );
+      allow create: if active() && hasAnyRole(['mr', 'field_officer'])
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /targets/{targetId} {
+      allow read: if active() && (
+        resource.data.uid == request.auth.uid ||
+        hasAnyRole(['admin', 'management', 'mr'])
+      );
+      allow write: if hasAnyRole(['admin', 'management']);
+    }
+
+    match /expenses/{expenseId} {
+      allow read: if active() && (
+        resource.data.uid == request.auth.uid ||
+        hasAnyRole(['admin', 'accounts', 'management'])
+      );
+      allow create: if active() && request.resource.data.uid == request.auth.uid
+        && hasAnyRole(['mr', 'field_officer', 'accounts', 'other']);
+      allow update, delete: if false;
+    }
+
+    match /leaves/{leaveId} {
+      allow read: if active() && (
+        resource.data.uid == request.auth.uid ||
+        hasAnyRole(['admin', 'hr', 'management'])
+      );
+      allow create: if active() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if hasRole('admin');
+      allow write: if false;
+    }
+
+    match /system/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
