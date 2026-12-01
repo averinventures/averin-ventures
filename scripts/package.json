@@ -1,0 +1,12 @@
+{
+  "name": "averin-employee-admin-bootstrap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bootstrap-admin": "node bootstrap-admin.mjs"
+  },
+  "dependencies": {
+    "firebase": "^11.10.0",
+    "prompts": "^2.4.2"
+  }
+}
