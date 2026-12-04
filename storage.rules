@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function activeHr() {
+      return request.auth != null
+        && firestore.get(/databases/(default)/documents/employees/$(request.auth.uid)).data.active == true
+        && firestore.get(/databases/(default)/documents/employees/$(request.auth.uid)).data.roles.hasAny(['admin', 'hr', 'management']);
+    }
+
+    match /jobApplications/{applicationId}/{fileName} {
+      // Public applicant uploads are restricted to small CV files. Enable Firebase App Check
+      // enforcement for Storage in the Firebase Console to reduce automated abuse.
+      allow create: if request.auth == null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType in [
+          'application/pdf',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        ]
+        && fileName.matches('resume\\.(pdf|doc|docx)');
+      allow read: if activeHr();
+      allow update, delete: if false;
+    }
+  }
+}

@@ -75,6 +75,40 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    match /jobApplications/{applicationId} {
+      function validApplication() {
+        let data = request.resource.data;
+        return data.keys().hasOnly([
+            'name', 'email', 'phone', 'location', 'department', 'position',
+            'experience', 'availability', 'linkedin', 'portfolio', 'coverLetter',
+            'resumePath', 'resumeName', 'status', 'createdAt'
+          ])
+          && data.keys().hasAll([
+            'name', 'email', 'phone', 'location', 'department', 'position',
+            'experience', 'availability', 'linkedin', 'portfolio', 'coverLetter',
+            'resumePath', 'resumeName', 'status', 'createdAt'
+          ])
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+          && data.email is string && data.email.size() <= 254
+          && data.phone is string && data.phone.size() > 0 && data.phone.size() <= 25
+          && data.location is string && data.location.size() > 0 && data.location.size() <= 120
+          && data.department is string && data.department.size() <= 100
+          && data.position is string && data.position.size() > 0 && data.position.size() <= 120
+          && data.experience is string && data.experience.size() <= 50
+          && data.availability is string && data.availability.size() <= 100
+          && data.linkedin is string && data.linkedin.size() <= 500
+          && data.portfolio is string && data.portfolio.size() <= 500
+          && data.coverLetter is string && data.coverLetter.size() <= 3000
+          && data.resumePath == 'jobApplications/' + applicationId + '/resume.' + data.resumeName.split('.').get(-1)
+          && data.resumeName is string && data.resumeName.size() <= 255
+          && data.status == 'new'
+          && data.createdAt == request.time;
+      }
+      allow create: if validApplication();
+      allow read: if hasAnyRole(['admin', 'hr', 'management']);
+      allow update, delete: if hasAnyRole(['admin', 'hr']);
+    }
+
     match /auditLogs/{logId} {
       allow read: if hasRole('admin');
       allow write: if false;
